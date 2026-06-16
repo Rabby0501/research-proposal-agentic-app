@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Academic Research Assistant — Live Run</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="page">
+
+  <header class="masthead">
+    <p class="eyebrow">Multi&#8209;agent workflow &middot; live run</p>
+    <h1>Academic Research Assistant</h1>
+    <p class="dek">Five specialist agents — research, methodology, statistics, data, editing — turn one topic into a complete research proposal. Submit a topic and watch each agent activate in order.</p>
+  </header>
+
+  <form id="topic-form" class="topic-form" autocomplete="off">
+    <label for="topic-input" class="visually-hidden">Research topic</label>
+    <input
+      id="topic-input"
+      name="topic"
+      type="text"
+      placeholder="e.g. Robustness of multi-agent LLM systems in open-domain question answering"
+      required
+      minlength="6"
+    />
+    <button id="run-btn" type="submit">Run pipeline</button>
+  </form>
+
+  <p id="error-banner" class="error-banner" role="alert" hidden></p>
+
+  <section class="pipeline-wrap" aria-label="Agent pipeline status">
+    <div class="pipeline" id="pipeline">
+
+      <div class="node-card" data-node="1781008441153" tabindex="0">
+        <span class="node-kicker">00</span>
+        <h3>Topic Intake</h3>
+        <p class="node-role">Start node</p>
+        <span class="node-status" data-state="idle">queued</span>
+      </div>
+
+      <div class="connector" data-edge="0-1"></div>
+
+      <div class="node-card" data-node="1781008447345" tabindex="0">
+        <span class="node-kicker">01</span>
+        <h3>Project Manager</h3>
+        <p class="node-role">Scopes the brief</p>
+        <span class="node-status" data-state="idle">queued</span>
+      </div>
+
+      <div class="connector" data-edge="1-2"></div>
+
+      <div class="node-card is-agent" data-node="1781008457763" tabindex="0">
+        <span class="node-kicker">02</span>
+        <h3>Research Analyst</h3>
+        <p class="node-role">Agent 1 &middot; literature review</p>
+        <span class="node-status" data-state="idle">queued</span>
+        <button class="expand-btn" type="button" hidden>View output</button>
+      </div>
+
+      <div class="connector" data-edge="2-3"></div>
+
+      <div class="node-card is-agent" data-node="1781008462541" tabindex="0">
+        <span class="node-kicker">03</span>
+        <h3>Methodologist</h3>
+        <p class="node-role">Agent 2 &middot; research design</p>
+        <span class="node-status" data-state="idle">queued</span>
+        <button class="expand-btn" type="button" hidden>View output</button>
+      </div>
+
+      <div class="branch-connector" data-side="out" aria-hidden="true">
+        <svg viewBox="0 0 60 200" preserveAspectRatio="none">
+          <path class="b-path" data-edge="3-4" d="M0,100 H22 V40 H60" />
+          <path class="b-path" data-edge="3-5" d="M0,100 H22 V160 H60" />
+        </svg>
+      </div>
+
+      <div class="branch-col">
+        <div class="node-card is-agent" data-node="1781023035678" tabindex="0">
+          <span class="node-kicker">04</span>
+          <h3>Stats Reviewer</h3>
+          <p class="node-role">Agent 3 &middot; validates metrics</p>
+          <span class="node-status" data-state="idle">queued</span>
+          <button class="expand-btn" type="button" hidden>View output</button>
+        </div>
+        <div class="node-card is-agent" data-node="1781023039209" tabindex="0">
+          <span class="node-kicker">05</span>
+          <h3>Data Scientist</h3>
+          <p class="node-role">Agent 4 &middot; checks data access</p>
+          <span class="node-status" data-state="idle">queued</span>
+          <button class="expand-btn" type="button" hidden>View output</button>
+        </div>
+      </div>
+
+      <div class="branch-connector" data-side="in" aria-hidden="true">
+        <svg viewBox="0 0 60 200" preserveAspectRatio="none">
+          <path class="b-path" data-edge="4-6" d="M0,40 H38 V100 H60" />
+          <path class="b-path" data-edge="5-6" d="M0,160 H38 V100 H60" />
+        </svg>
+      </div>
+
+      <div class="node-card is-agent" data-node="1781023368222" tabindex="0">
+        <span class="node-kicker">06</span>
+        <h3>Academic Editor</h3>
+        <p class="node-role">Agent 5 &middot; compiles proposal</p>
+        <span class="node-status" data-state="idle">queued</span>
+        <button class="expand-btn" type="button" hidden>View output</button>
+      </div>
+
+      <div class="connector" data-edge="6-7"></div>
+
+      <div class="node-card" data-node="1781023593121" tabindex="0">
+        <span class="node-kicker">07</span>
+        <h3>Final Proposal</h3>
+        <p class="node-role">Output node</p>
+        <span class="node-status" data-state="idle">queued</span>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="output-panel" class="output-panel" hidden>
+    <div class="output-head">
+      <h2>Compiled proposal</h2>
+      <div class="output-actions">
+        <button id="copy-btn" type="button">Copy</button>
+        <button id="download-btn" type="button">Download .txt</button>
+      </div>
+    </div>
+    <pre id="output-text" class="manuscript"></pre>
+    <p id="output-stats" class="output-stats"></p>
+  </section>
+
+  <div id="node-detail" class="node-detail" hidden>
+    <div class="node-detail-head">
+      <h2 id="node-detail-title">Agent output</h2>
+      <button id="node-detail-close" type="button" aria-label="Close">&times;</button>
+    </div>
+    <pre id="node-detail-text" class="manuscript"></pre>
+  </div>
+
+  <footer class="foot-note">
+    <p>Your topic is sent directly to your Dify workflow when you click Run — nothing is stored by this app.</p>
+  </footer>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
